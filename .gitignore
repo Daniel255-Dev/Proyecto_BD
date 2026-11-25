@@ -11,3 +11,7 @@
 
 # Archivos del sistema
 .DS_Store
+
+#Carpeta de imagenes
+frontend/img/
+img/

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Administra los productos y el inventario de tu tienda en un solo lugar.">
+    <title>Mi Tienda - Inicio</title>
+    <link rel="stylesheet" href="inicio.css">
+</head>
+
+<body>
+    <header class="barra-navegacion">
+        <div class="contenedor navegacion">
+            <a class="marca" href="inicio.html" aria-label="Mi Tienda, inicio">
+                <span class="marca-icono" aria-hidden="true">M</span>
+                <span>Mi Tienda</span>
+            </a>
+            <nav class="enlaces-navegacion" aria-label="Navegación principal">
+                <a href="inicio.html" aria-current="page">Inicio</a>
+                <a href="index.html#productos">Productos</a>
+                <a href="Contacto.html">Contáctanos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="portada">
+            <div class="contenedor portada-contenido">
+                <div class="portada-texto">
+                    <p class="etiqueta">Tu negocio, mejor organizado</p>
+                    <h1>Todo tu inventario,<br><span>en un solo lugar.</span></h1>
+                    <p class="descripcion">
+                        Administra tus productos de forma sencilla. Registra artículos,
+                        consulta sus precios y mantén el stock de tu tienda al día.
+                    </p>
+                    <div class="acciones-portada">
+                        <a class="boton boton-principal" href="index.html#productos">
+                            Explorar productos <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a class="enlace-secundario" href="#como-funciona">Conoce cómo funciona</a>
+                    </div>
+                    <div class="resumen-portada" aria-label="Funciones disponibles">
+                        <div>
+                            <strong>01</strong>
+                            <span>Registra productos</span>
+                        </div>
+                        <div>
+                            <strong>02</strong>
+                            <span>Controla tu stock</span>
+                        </div>
+                        <div>
+                            <strong>03</strong>
+                            <span>Actualiza precios</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-inventario" aria-label="Vista ilustrativa del inventario">
+                    <div class="tarjeta-cabecera">
+                        <div>
+                            <span class="punto-estado" aria-hidden="true"></span>
+                            <span>Panel de inventario</span>
+                        </div>
+                        <span class="icono-cuadricula" aria-hidden="true">•••</span>
+                    </div>
+                    <div class="inventario-titulo">
+                        <span>Resumen de tu tienda</span>
+                        <span class="icono-resumen" aria-hidden="true">&#9635;</span>
+                    </div>
+                    <div class="fila-inventario">
+                        <span class="icono-producto icono-azul" aria-hidden="true">&#9632;</span>
+                        <span class="detalle-producto"><strong>Productos</strong><small>Organizados en un solo
+                                lugar</small></span>
+                        <span class="flecha-fila" aria-hidden="true">&rarr;</span>
+                    </div>
+                    <div class="fila-inventario">
+                        <span class="icono-producto icono-verde" aria-hidden="true">&#9679;</span>
+                        <span class="detalle-producto"><strong>Control de stock</strong><small>Consulta las
+                                cantidades</small></span>
+                        <span class="flecha-fila" aria-hidden="true">&rarr;</span>
+                    </div>
+                    <div class="fila-inventario">
+                        <span class="icono-producto icono-amarillo" aria-hidden="true">&#9733;</span>
+                        <span class="detalle-producto"><strong>Gestión sencilla</strong><small>Agrega o edita cuando
+                                quieras</small></span>
+                        <span class="flecha-fila" aria-hidden="true">&rarr;</span>
+                    </div>
+                    <a class="acceso-inventario" href="index.html#productos">
+                        Ir al inventario <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <span class="decoracion decoracion-uno" aria-hidden="true"></span>
+                    <span class="decoracion decoracion-dos" aria-hidden="true"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-funciones" id="como-funciona" aria-labelledby="titulo-funciones">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <p class="etiqueta">Empieza en unos pasos</p>
+                    <h2 id="titulo-funciones">Una forma más simple de llevar tu tienda</h2>
+                    <p>Encuentra lo que necesitas desde el menú y gestiona tu negocio sin complicaciones.</p>
+                </div>
+                <div class="tarjetas-funciones">
+                    <a class="tarjeta-funcion" href="index.html#productos">
+                        <span class="numero-funcion">01</span>
+                        <h3>Gestiona productos</h3>
+                        <p>Registra nuevos artículos, consulta el listado y edita su información.</p>
+                        <span class="enlace-tarjeta">Ver productos <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                    <a class="tarjeta-funcion" href="index.html#productos">
+                        <span class="numero-funcion">02</span>
+                        <h3>Revisa existencias</h3>
+                        <p>Consulta las cantidades disponibles y actualiza el stock fácilmente.</p>
+                        <span class="enlace-tarjeta">Ir al inventario <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                    <a class="tarjeta-funcion tarjeta-contacto" href="Contacto.html">
+                        <span class="numero-funcion">03</span>
+                        <h3>¿Necesitas ayuda?</h3>
+                        <p>Envíanos tus preguntas o comentarios a través de la sección de contacto.</p>
+                        <span class="enlace-tarjeta">Contáctanos <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenedor pie-contenido">
+            <a class="marca marca-pie" href="inicio.html">
+                <span class="marca-icono" aria-hidden="true">M</span>
+                <span>Mi Tienda</span>
+            </a>
+            <p>&copy; 2026 Mi Tienda - Proyecto Formativo con Node.js, Express y MySQL.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
