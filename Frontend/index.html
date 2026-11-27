@@ -17,6 +17,7 @@
                 <a href="inicio.html">Inicio</a>
                 <a href="#productos">Productos</a>
                 <a href="Contacto.html">Contáctanos</a>
+                <a href="Resenas.html">Reseñas</a>
             </nav>
         </div>
     </header>
@@ -32,6 +33,7 @@
                 <h2 id="TituloFormulario">Registrar Productos</h2>
                 <form id="formularioProducto">
                     <input type="hidden" id="productoId" value="">
+                    <input type="hidden" id="imagenUrlActual" value="">
 
                     <div class="campo">
                         <label for="nombre">Nombre del producto:</label>
@@ -46,6 +48,18 @@
                     <div class="campo">
                         <label for="Stock">Stock (Cantidad)</label>
                         <input type="number" id="Stock" placeholder="Ej: 10" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="imagenArchivo">Imagen del producto</label>
+                        <input type="file" id="imagenArchivo" accept="image" />
+                        <small class="ayuda-campo">Puedes elegir una imagen de la carpeta Img.</small>
+
+                        <!--Contenedor de vista previa de la imagen seleccionada o actual-->
+                        <div id="contenedorVistaPrevia" class="vista-previa-contenedor" style="display: none;">
+                            <img id="vistaPreviaImagen" src="" alt="Vista previa del producto" />
+                            <span id="textoVistaPrevia">Imagen seleccionada</span>
+                        </div>
                     </div>
 
                     <div class="acciones-form">

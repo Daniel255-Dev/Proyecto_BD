@@ -287,6 +287,52 @@ textarea:focus {
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.producto-imagen-box {
+    width: 100%;
+    height: 150px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.producto-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vista-previa-contenedor {
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    margin-top: 8px;
+}
+
+.vista-previa-contenedor img {
+    display: block;
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.vista-previa-contenedor span {
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.producto-cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .producto h3 {
@@ -308,6 +354,7 @@ textarea:focus {
 .acciones {
     display: flex;
     gap: 8px;
+    margin-top: 10px;
 }
 
 .acciones button {
