@@ -28,3 +28,95 @@
             </nav>
         </div>
     </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
+        <div class="encabezado-principal">
+            <h1>Reseñas y Opciones del cliente</h1>
+            <p>
+                Conoce la experiencia de nuestros compradores y comparte tu
+                calificacion
+            </p>
+        </div>
+
+        <div class="panel-tienda">
+            <!--Seccion 1: Formulario Crud de Reseñas -->
+            <section class="tarjeta" id="registroResena">
+                <h2 id="tituloFomularioResena">Registrar Reseña</h2>
+                <form id="formulario Resena">
+                    <!--Campo aculto para almacenar el identificador en caso de edicion-->
+                    <input type="hidden" id="resenaId" value="" />
+                    <div class="campo">
+                        <label for="" resenaProducto> Nombre del Producto: </label>
+                        <input type="text" id="resenaProducto" placeholder="Ej: Teclado USB Ergonomico" required />
+                    </div>
+                    <div class="campo">
+                        <label for="resenaCliente"> Nombre del cliente </label>
+                        <input type="text" id="resenaCliente" placeholder="Ej: Laura" required />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaCalificacion"> Calificación (Estrellas) </label>
+                        <select id="resenaCalificacion" required>
+                            <option value="">Seleccione una calificación</option>
+                            <option value="5">★★★★★ (5 - Excelente)</option>
+                            <option value="4">★★★★☆ (4 - Buena)</option>
+                            <option value="3">★★★☆☆ (3 - Regular)</option>
+                            <option value="2">★★☆☆☆ (2 - Mala)</option>
+                            <option value="1">★☆☆☆☆ (1 - Muy Malo)</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaEtiquetas">
+                            Etiquetas destacadas (Separadas con ,)</label>
+                        <input type="text" id="resenaEtiquetas"
+                            placeholder="Ej: Envio Rapido, Buena Calidad, Recomendado" />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaPros"> Aspectos positivos </label>
+                        <input type="text" id="resenaPros" placeholder="Ej: Excelente material y muy comodo" />
+                    </div>
+                    <div class="campo">
+                        <label for="resenaContras"> Aspectos a mejorar </label>
+                        <input type="text" id="resenaContras" placeholder="Ej: El cable podria ser mas largo" />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaComentario"> Opinion del cliente </label>
+                        <textarea id="resenaComentario" placeholder="Ej: Muy satisfecho con la compra, lo recomiendo"
+                            rows="4"></textarea>
+                    </div>
+
+                    <div class="acciones-form">
+                        <button type="submit" id="btnGuardarResena" class="btn btn-guardar">
+                            Guardar Reseña
+                        </button>
+                        <button type="button" id="btnCancelarResena" class="btn btn-cancelar" style="display: none">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!--Seccion 2: Listado de Reseñas -->
+            <section class="tarjeta" id="seccionListaReseñas">
+                <h2>Opiniones Publicadas</h2>
+                <div id="listaResenas" class="lista-resenas">
+                    <!-- Las reseñas se cargan dinamicamente desde app.js-->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de Pagina -->
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+            <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>
