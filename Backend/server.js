@@ -1,17 +1,44 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const { timingSafeEqual } = require("crypto");
 const conexion = require("./db"); // Importamos la conexión creada en db.js
 const Resena = require("./mongo.js"); // Importamos la conexion de Mongo db creado de mongo.js
-const { subirImagenCloudinary } = require("./Cloudinary"); // Servicio de imagenes en Cloudinary
+const { SubirImagenCloudinary } = require("./cloudinary"); // Servicio de imagenes en Cloudinary
 
 const app = express();
+const contrasenaAdministrador =
+  process.env.ADMIN_PASSWORD || "1234";
 
 // Middlewares globales
 app.use(cors()); // Permitir peticiones desde el frontend
 
 // Aplicar un límite a 10MB para el envío de imagenes en Base64 hacía Cloudinary
 app.use(express.json({ limit: "10mb" })); // Habilitar la lectura de datos en formato JSON en el cuerpo (req.body)
+
+function requiereAdministrador(req, res, next) {
+  const contrasenaRecibida = req.get("X-Admin-Password");
+
+  if (typeof contrasenaRecibida !== "string") {
+    return res.status(401).json({
+      mensaje: "Contraseña de administrador inválida",
+    });
+  }
+
+  const esperada = Buffer.from(contrasenaAdministrador, "utf8");
+  const recibida = Buffer.from(contrasenaRecibida, "utf8");
+
+  if (
+    esperada.length !== recibida.length ||
+    !timingSafeEqual(esperada, recibida)
+  ) {
+    return res.status(401).json({
+      mensaje: "Contraseña de administrador inválida",
+    });
+  }
+
+  next();
+}
 
 // Verificar al iniciar que la tabla 'productos' en MySQL tenga la columna imagen_url
 conexion.query(
@@ -61,7 +88,7 @@ app.post("/productos", async (req, res) => {
 
     // Si el usuario seleccionó un archivo de imagen, la subimos a Cloudinary
     if (imagenBase64) {
-      urlImagenFinal = await subirImagenCloudinary(imagenBase64);
+      urlImagenFinal = await SubirImagenCloudinary(imagenBase64);
     }
 
     // Consulta parametrizada con '?' para prevenir inyección SQL
@@ -89,7 +116,7 @@ app.post("/productos", async (req, res) => {
 });
 
 // Crear un mensaje de contacto
-app.post("/contacto", (req, res) => {
+app.post("/contactanos", (req, res) => {
   const { nombre, correo, asunto, mensaje } = req.body || {};
   const datos = [nombre, correo, asunto, mensaje];
 
@@ -104,13 +131,13 @@ app.post("/contacto", (req, res) => {
 
   if (
     nombreLimpio.length > 100 ||
-    correoLimpio.length > 254 ||
-    asuntoLimpio.length > 150 ||
+    correoLimpio.length > 100 ||
+    asuntoLimpio.length > 100 ||
     mensajeLimpio.length > 5000
   ) {
     return res
       .status(400)
-      .json({ mensaje: "Uno o más campos superan el límite permitido" });
+      .json({ mensaje: "Verifica el correo y la longitud de los campos" });
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoLimpio)) {
@@ -120,7 +147,7 @@ app.post("/contacto", (req, res) => {
   }
 
   const sql =
-    "INSERT INTO contactos (nombre, correo, asunto, mensaje) VALUES (?, ?, ?, ?)";
+    "INSERT INTO Contactanos (nombre, correo, asunto, mensaje) VALUES (?, ?, ?, ?)";
 
   conexion.query(sql, valores, (error, resultado) => {
     if (error) {
@@ -135,10 +162,10 @@ app.post("/contacto", (req, res) => {
   });
 });
 
-// Consultar mensajes públicos sin exponer el correo electrónico
-app.get("/contacto/mensajes", (req, res) => {
+// Consultar mensajes protegidos por contraseña
+app.get("/contactanos", requiereAdministrador, (req, res) => {
   const sql =
-    "SELECT id, nombre, asunto, mensaje, fecha_creacion FROM contactos ORDER BY fecha_creacion DESC";
+    "SELECT id, nombre, correo, asunto, mensaje FROM Contactanos ORDER BY id DESC";
 
   conexion.query(sql, (error, resultados) => {
     if (error) {
@@ -151,15 +178,15 @@ app.get("/contacto/mensajes", (req, res) => {
   });
 });
 
-// Eliminar un mensaje del historial público
-app.delete("/contacto/mensajes/:id", (req, res) => {
+// Eliminar un mensaje protegido por contraseña
+app.delete("/contactanos/:id", requiereAdministrador, (req, res) => {
   if (!/^[1-9]\d*$/.test(req.params.id)) {
     return res
       .status(400)
       .json({ mensaje: "El identificador del mensaje no es válido" });
   }
 
-  const sql = "DELETE FROM contactos WHERE id = ?";
+  const sql = "DELETE FROM Contactanos WHERE id = ?";
   conexion.query(sql, [req.params.id], (error, resultado) => {
     if (error) {
       console.error("Error al eliminar el mensaje de contacto:", error);
@@ -181,7 +208,7 @@ app.put("/productos/:id", async (req, res) => {
 
     // Si el usuario escogió una nueva imagen al editar, la subimos a Cloudinary y reemplazamos el enlace
     if (imagenBase64) {
-      urlImagenFinal = await subirImagenCloudinary(imagenBase64);
+      urlImagenFinal = await SubirImagenCloudinary(imagenBase64);
     }
 
     const sql =
@@ -251,12 +278,22 @@ app.post("/resenas", async (req, res) => {
           "Producto, cliente, calificacion y comentario son oblogatorios",
       });
     }
+    const etiquetasNormalizadas = Array.isArray(etiquetas)
+      ? etiquetas
+      : typeof etiquetas === "string"
+        ? etiquetas
+            .split(",")
+            .map((etiqueta) => etiqueta.trim())
+            .filter(Boolean)
+        : [];
+
     const nuevaResena = new Resena({
       producto,
       cliente,
       calificacion: Number(calificacion),
       comentario,
-      etiquetas: {
+      etiquetas: etiquetasNormalizadas,
+      detalles: {
         pros: detalles?.pros || "",
         contras: detalles?.contras || "",
       },
@@ -329,8 +366,13 @@ app.delete("/resenas/:id", async (req, res) => {
   }
 });
 
-// Iniciar servidor en el puerto 3000
+// Local: inicia el puerto 3000. Vercel: exporta la aplicación Express.
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
-});
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
